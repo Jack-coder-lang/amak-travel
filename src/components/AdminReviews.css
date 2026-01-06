@@ -1,0 +1,442 @@
+/* Conteneur principal */
+.admin-reviews-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8f0f7 100%);
+}
+
+/* Loading */
+.admin-reviews-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 2rem;
+  gap: 1.5rem;
+}
+
+/* Header */
+.admin-reviews-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.admin-reviews-header h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  color: #313881;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.pending-count {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: white;
+  padding: 1rem 2rem;
+  border-radius: 0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.count-badge {
+  background: linear-gradient(135deg, #f8ea23 0%, #dcb941 100%);
+  color: #313881;
+  font-size: 2rem;
+  font-weight: 900;
+  width: 60px;
+  height: 60px;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(248, 234, 35, 0.3);
+}
+
+.count-label {
+  font-weight: 700;
+  color: #313881;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+}
+
+/* Alertes */
+.alert {
+  padding: 1rem 1.5rem;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 600;
+  margin-bottom: 2rem;
+  animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.alert-error {
+  background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+  color: #c62828;
+  border: 2px solid #ef5350;
+}
+
+.alert-success {
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  color: #2e7d32;
+  border: 2px solid #66bb6a;
+}
+
+.alert-icon {
+  font-size: 1.5rem;
+}
+
+/* Pas d'avis en attente */
+.no-pending {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: white;
+  border-radius: 0;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.no-pending-icon {
+  font-size: 6rem;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.no-pending h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #313881;
+  margin: 0 0 0.5rem 0;
+}
+
+.no-pending p {
+  font-size: 1.2rem;
+  color: rgba(49, 56, 129, 0.6);
+  margin: 0;
+}
+
+/* Liste des avis */
+.admin-reviews-list {
+  display: grid;
+  gap: 2rem;
+}
+
+/* Carte d'avis admin */
+.admin-review-card {
+  background: white;
+  border-radius: 0;
+  padding: 2.5rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: 2px solid rgba(248, 234, 35, 0.3);
+  position: relative;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.admin-review-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  border-color: #f8ea23;
+}
+
+/* Badge de statut */
+.review-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #dcb941 0%, #f8ea23 100%);
+  color: #313881;
+  padding: 0.6rem 1.5rem;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 1.5rem;
+}
+
+.status-icon {
+  font-size: 1rem;
+}
+
+/* Header de l'avis */
+.review-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid rgba(100, 188, 197, 0.15);
+}
+
+.user-info {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.user-avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 0;
+  background: linear-gradient(135deg, #64bcc5 0%, #4ba6d9 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  box-shadow: 0 8px 20px rgba(100, 188, 197, 0.4);
+}
+
+.user-details h3 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #313881;
+}
+
+.user-email {
+  margin: 0.2rem 0;
+  font-size: 0.95rem;
+  color: rgba(49, 56, 129, 0.7);
+  font-weight: 600;
+}
+
+.review-date {
+  margin: 0.3rem 0 0 0;
+  font-size: 0.85rem;
+  color: rgba(49, 56, 129, 0.5);
+}
+
+.review-rating-admin {
+  text-align: right;
+}
+
+.stars {
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.rating-value {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #313881;
+}
+
+/* Destination */
+.review-destination-admin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8f0f7 100%);
+  padding: 0.8rem 1.5rem;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #313881;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.destination-icon {
+  font-size: 1.2rem;
+}
+
+/* Contenu */
+.review-content {
+  margin-bottom: 1.5rem;
+}
+
+.review-title-admin {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #313881;
+  margin: 0 0 1rem 0;
+  line-height: 1.3;
+}
+
+.review-comment-admin {
+  font-size: 1.05rem;
+  color: rgba(49, 56, 129, 0.8);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* Référence de réservation */
+.booking-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+  color: #2e7d32;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.booking-icon {
+  font-size: 1rem;
+}
+
+/* Actions admin */
+.admin-actions {
+  display: flex;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid rgba(100, 188, 197, 0.15);
+}
+
+.btn-approve,
+.btn-reject {
+  flex: 1;
+  padding: 1.2rem 2rem;
+  border: none;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.btn-approve {
+  background: linear-gradient(135deg, #2d9255 0%, #4caf50 100%);
+  color: white;
+}
+
+.btn-approve:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 35px rgba(45, 146, 85, 0.4);
+  background: linear-gradient(135deg, #4caf50 0%, #2d9255 100%);
+}
+
+.btn-reject {
+  background: linear-gradient(135deg, #d93d40 0%, #f44336 100%);
+  color: white;
+}
+
+.btn-reject:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 10px 35px rgba(217, 61, 64, 0.4);
+  background: linear-gradient(135deg, #f44336 0%, #d93d40 100%);
+}
+
+.btn-icon {
+  font-size: 1.3rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .admin-reviews-container {
+    padding: 2rem 1rem;
+  }
+
+  .admin-reviews-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .admin-reviews-header h1 {
+    font-size: 2.2rem;
+  }
+
+  .pending-count {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .admin-review-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .review-header {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .review-rating-admin {
+    text-align: left;
+  }
+
+  .admin-actions {
+    flex-direction: column;
+  }
+
+  .btn-approve,
+  .btn-reject {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-reviews-header h1 {
+    font-size: 1.8rem;
+  }
+
+  .count-badge {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+
+  .user-avatar {
+    width: 60px;
+    height: 60px;
+    font-size: 1.3rem;
+  }
+
+  .user-details h3 {
+    font-size: 1.2rem;
+  }
+
+  .review-title-admin {
+    font-size: 1.3rem;
+  }
+
+  .btn-approve,
+  .btn-reject {
+    padding: 1rem 1.5rem;
+    font-size: 1rem;
+  }
+}

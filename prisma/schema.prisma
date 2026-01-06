@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model bookings {
+  id                   Int       @id @default(autoincrement())
+  user_id              Int?
+  booking_number       String    @unique @db.VarChar(50)
+  flight_number        String    @db.VarChar(20)
+  departure_city       String    @db.VarChar(100)
+  arrival_city         String    @db.VarChar(100)
+  departure_date       DateTime  @db.Date
+  return_date          DateTime? @db.Date
+  passenger_first_name String    @db.VarChar(100)
+  passenger_last_name  String    @db.VarChar(100)
+  passenger_email      String    @db.VarChar(255)
+  passenger_phone      String?   @db.VarChar(20)
+  price                Decimal   @db.Decimal(10, 2)
+  status               String    @default("confirmed") @db.VarChar(20)
+  created_at           DateTime  @default(now())
+  updated_at           DateTime  @default(now()) @updatedAt
+  users                users?    @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([booking_number], map: "idx_bookings_booking_number")
+  @@index([user_id], map: "idx_bookings_user_id")
+}
+
+model destinations {
+  id             Int      @id @default(autoincrement())
+  name           String   @db.VarChar(100)
+  country        String   @db.VarChar(100)
+  description    String?  @db.Text
+  image_url      String?  @db.VarChar(500)
+  popular_season String?  @db.VarChar(50)
+  average_price  Decimal? @db.Decimal(10, 2)
+  rating         Decimal  @default(0.00) @db.Decimal(3, 2)
+  featured       Boolean  @default(false)
+  created_at     DateTime @default(now())
+  updated_at     DateTime @default(now()) @updatedAt
+
+  @@index([featured], map: "idx_destinations_featured")
+}
+
+model special_offers {
+  id                  Int      @id @default(autoincrement())
+  title               String   @db.VarChar(200)
+  description         String?  @db.Text
+  destination         String   @db.VarChar(100)
+  discount_percentage Int?
+  original_price      Decimal? @db.Decimal(10, 2)
+  discounted_price    Decimal? @db.Decimal(10, 2)
+  valid_from          DateTime @db.Date
+  valid_until         DateTime @db.Date
+  active              Boolean  @default(true)
+  created_at          DateTime @default(now())
+  updated_at          DateTime @default(now()) @updatedAt
+
+  @@index([active], map: "idx_special_offers_active")
+}
+
+model users {
+  id         Int        @id @default(autoincrement())
+  email      String     @unique @db.VarChar(255)
+  password   String     @db.VarChar(255)
+  first_name String     @db.VarChar(100)
+  last_name  String     @db.VarChar(100)
+  phone      String?    @db.VarChar(20)
+  role       String     @default("user") @db.VarChar(20)
+  created_at DateTime   @default(now())
+  updated_at DateTime   @default(now()) @updatedAt
+  bookings   bookings[]
+  reviews    reviews[]
+
+  @@index([email], map: "idx_users_email")
+}
+
+model reviews {
+  id          Int       @id @default(autoincrement())
+  user_id     Int
+  booking_id  Int?
+  destination String    @db.VarChar(200)
+  rating      Int
+  title       String    @db.VarChar(200)
+  comment     String    @db.Text
+  status      String    @default("pending") @db.VarChar(20)
+  approved_by Int?
+  approved_at DateTime?
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @default(now()) @updatedAt
+  users       users     @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([user_id], map: "idx_reviews_user_id")
+  @@index([status], map: "idx_reviews_status")
+  @@index([booking_id], map: "idx_reviews_booking_id")
+}

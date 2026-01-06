@@ -1,0 +1,257 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                     FICHIERS PRÊTS POUR DÉPLOIEMENT                          ║
+║                         Travel Agency - AMAK                                 ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+📅 Date: 29 décembre 2025
+🎯 Statut: Prêt pour production
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ BACKEND EXPRESS (VERCEL)
+═══════════════════════════════════════════════════════════════════════════════
+
+Status: ✅ DÉJÀ DÉPLOYÉ ET FONCTIONNEL
+
+URL de production: https://serveur-9l2druu2z-jackgaranet12-5928s-projects.vercel.app
+
+Tests réussis:
+  ✓ /api/test → {"success":true,"message":"Express backend is running!"}
+  ✓ / → Documentation API complète disponible
+  ✓ Protection Vercel désactivée
+  ✓ CORS configuré pour amaktravel.com
+
+Aucune action requise - Backend opérationnel!
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📦 BACKEND PHP (CPANEL)
+═══════════════════════════════════════════════════════════════════════════════
+
+Fichier: backend-cpanel-final.zip
+Taille: 7.6 KB
+Localisation: C:\Users\HP\Desktop\amak-voyage - backend\backend-cpanel-final.zip
+
+Contenu (6 fichiers essentiels):
+  • .htaccess            - Configuration Apache
+  • config.php           - Configuration Sabre + CORS
+  • flight-results.php   - API résultats de recherche
+  • search-redirect.php  - Page de transition animée
+  • widget-redirect.js   - Script d'interception du formulaire
+  • rwdGate.php          - Classe API Sabre (370 lignes)
+
+Configuration Sabre:
+  • Affiliate ID: 387d1887b1c03a
+  • Widget ID: 171728100
+  • API Domain: vcms.eu
+
+Instructions d'upload cPanel:
+  1. Connexion à cPanel → File Manager
+  2. Aller dans /public_html/
+  3. Créer dossier "backend" (s'il n'existe pas)
+  4. Entrer dans /public_html/backend/
+  5. Uploader backend-cpanel-final.zip
+  6. Clic droit → Extract
+  7. Vérifier les 6 fichiers extraits
+  8. Supprimer le ZIP
+
+Vérification:
+  • Tester: https://amaktravel.com/backend/flight-results.php
+  • Devrait retourner du JSON (données test ou API Sabre)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎨 FRONTEND REACT (CPANEL)
+═══════════════════════════════════════════════════════════════════════════════
+
+Fichier: frontend-cpanel-final.zip
+Taille: 5.0 MB
+Localisation: C:\Users\HP\Desktop\flight_widget\travel-agency\frontend-cpanel-final.zip
+
+Contenu:
+  • index.html           - Page HTML principale
+  • .htaccess            - Configuration routing React
+  • assets/              - JS, CSS, Images (optimisés)
+    ├── index-BKuMW5OA.js    (319 KB - minifié)
+    ├── index-Dtr3Nd9I.css   (117 KB - minifié)
+    ├── vendor-iGj7qNPQ.js   (45 KB - React/Router)
+    └── images/              (logos, icônes)
+
+Configuration intégrée:
+  • VITE_API_URL: https://serveur-9l2druu2z-jackgaranet12-5928s-projects.vercel.app
+  • Build optimisé avec Vite 7.2.6
+  • Tous fichiers de dev supprimés
+
+Instructions d'upload cPanel:
+  1. Connexion à cPanel → File Manager
+  2. Aller dans /public_html/
+  3. ⚠️ SAUVEGARDER les fichiers existants (créer backup/)
+  4. Uploader frontend-cpanel-final.zip
+  5. Clic droit → Extract
+  6. Vérifier:
+     ✓ index.html à la racine de public_html
+     ✓ Dossier assets/ présent
+     ✓ .htaccess présent
+  7. Supprimer le ZIP
+
+Vérification:
+  • Ouvrir: https://amaktravel.com
+  • La page doit charger instantanément
+  • Navigation fluide sans rafraîchissement
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🧪 TESTS À EFFECTUER APRÈS DÉPLOIEMENT
+═══════════════════════════════════════════════════════════════════════════════
+
+Test 1 - Backend Express Vercel ✅
+  curl https://serveur-9l2druu2z-jackgaranet12-5928s-projects.vercel.app/api/test
+  → Doit retourner: {"success":true,"message":"Express backend is running!"}
+
+Test 2 - Backend PHP cPanel
+  curl https://amaktravel.com/backend/flight-results.php?origin=CDG&destination=JFK
+  → Doit retourner: JSON avec résultats de vols
+
+Test 3 - Frontend React
+  Ouvrir: https://amaktravel.com
+  → Page d'accueil doit charger
+  → Navigation dans le menu fonctionne
+  → Pas d'erreurs dans la console (F12)
+
+Test 4 - Widget de recherche
+  1. Sur la page d'accueil
+  2. Remplir le formulaire de recherche de vol
+  3. Cliquer sur "Rechercher"
+  → Doit rediriger vers /flight-results
+  → Navbar reste visible
+  → Résultats s'affichent
+
+Test 5 - CORS
+  Ouvrir console navigateur (F12) sur https://amaktravel.com
+  → Pas d'erreurs CORS dans Network tab
+  → Requêtes API passent normalement
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🔧 CONFIGURATION FINALE
+═══════════════════════════════════════════════════════════════════════════════
+
+URLS de production:
+  • Frontend:          https://amaktravel.com
+  • Backend Express:   https://serveur-9l2druu2z-jackgaranet12-5928s-projects.vercel.app
+  • Backend PHP:       https://amaktravel.com/backend/
+  • Widget iframe:     https://amaktravel.com/flight_widget_iframe.php
+
+CORS autorisés (backend Express):
+  ✓ https://amaktravel.com
+  ✓ https://www.amaktravel.com
+  ✓ Tous les *.vercel.app
+  ✓ Tous les localhost (dev)
+
+CORS autorisés (backend PHP):
+  ✓ https://amaktravel.com
+  ✓ https://www.amaktravel.com
+  ✓ https://serveur-9l2druu2z-jackgaranet12-5928s-projects.vercel.app
+  ✓ https://serveur-murex-pi-74.vercel.app
+  ✓ Tous les localhost (dev)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📁 STRUCTURE FINALE SUR CPANEL
+═══════════════════════════════════════════════════════════════════════════════
+
+/public_html/
+├── index.html                  ← Frontend React (page principale)
+├── .htaccess                   ← Routing React
+├── assets/                     ← JS, CSS, Images
+│   ├── index-BKuMW5OA.js
+│   ├── index-Dtr3Nd9I.css
+│   ├── vendor-iGj7qNPQ.js
+│   └── [images]
+├── backend/                    ← Backend PHP Sabre
+│   ├── .htaccess
+│   ├── config.php
+│   ├── flight-results.php
+│   ├── search-redirect.php
+│   ├── widget-redirect.js
+│   └── rwdGate.php
+└── flight_widget_iframe.php    ← Widget iframe existant
+
+═══════════════════════════════════════════════════════════════════════════════
+
+⚠️ POINTS D'ATTENTION
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Sauvegarde avant upload
+   → Créer un dossier backup/ dans cPanel
+   → Copier les fichiers actuels avant d'extraire les nouveaux ZIP
+
+2. Permissions des fichiers
+   → Fichiers PHP: 644 (rw-r--r--)
+   → .htaccess: 644
+   → Dossiers: 755 (rwxr-xr-x)
+
+3. Cache navigateur
+   → Après upload, forcer le rafraîchissement: CTRL + SHIFT + R
+   → Ou vider le cache du navigateur
+
+4. Si erreur 500 sur backend PHP
+   → Vérifier les logs d'erreur cPanel
+   → Vérifier que curl est activé sur le serveur
+   → Vérifier les permissions des fichiers
+
+5. Si CORS errors
+   → Vérifier que l'URL est dans config.php ($allowed_origins)
+   → Vérifier la console navigateur (F12 → Network)
+
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ CHECKLIST DE DÉPLOIEMENT
+═══════════════════════════════════════════════════════════════════════════════
+
+Backend:
+  [✓] Backend Express déployé sur Vercel
+  [✓] Protection Vercel désactivée
+  [✓] API testée et fonctionnelle
+  [ ] Backend PHP uploadé sur cPanel
+  [ ] Backend PHP testé
+
+Frontend:
+  [✓] Build production créé
+  [✓] Fichiers de dev supprimés
+  [✓] ZIP final créé
+  [ ] Frontend uploadé sur cPanel
+  [ ] Frontend testé
+
+Tests:
+  [ ] Backend Express accessible
+  [ ] Backend PHP accessible
+  [ ] Frontend charge correctement
+  [ ] Widget de recherche fonctionne
+  [ ] Redirection vers /flight-results OK
+  [ ] Navbar reste visible sur résultats
+  [ ] Pas d'erreurs CORS
+
+═══════════════════════════════════════════════════════════════════════════════
+
+📞 SUPPORT
+═══════════════════════════════════════════════════════════════════════════════
+
+Documentation complète:
+  → DEPLOIEMENT_FINAL.md (dans le dossier travel-agency)
+
+En cas de problème:
+  1. Vérifier les logs d'erreur cPanel
+  2. Vérifier la console navigateur (F12)
+  3. Vérifier les URLs dans la configuration
+  4. Tester les endpoints API individuellement
+
+═══════════════════════════════════════════════════════════════════════════════
+
+🎉 PRÊT POUR LE DÉPLOIEMENT !
+═══════════════════════════════════════════════════════════════════════════════
+
+Tous les fichiers sont prêts et nettoyés.
+Suivez simplement les instructions d'upload ci-dessus.
+
+Bonne chance avec votre déploiement ! 🚀

@@ -1,0 +1,71 @@
+# Dépendances
+node_modules/
+server/node_modules/
+
+# Build de production
+dist/
+build/
+
+# Variables d'environnement (IMPORTANT - Contient mots de passe!)
+.env
+.env.local
+.env.production
+.env.development
+server/.env
+server/.env.local
+server/.env.production
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Cache et fichiers temporaires
+.cache/
+.vite/
+.DS_Store
+*.local
+*.swp
+*.swo
+*~
+
+# Vercel
+.vercel/
+.vercel
+
+# Prisma
+server/prisma/migrations/
+server/node_modules/.prisma/
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Système
+Thumbs.db
+.DS_Store
+
+# Archives et zips
+*.zip
+*.tar.gz
+*.rar
+
+# Fichiers sensibles
+*.pem
+*.key
+.htaccess
+
+# Coverage tests
+coverage/
+*.lcov
+.nyc_output/
+
+# Fichiers temporaires de documentation
+*.tmp
+*.bak

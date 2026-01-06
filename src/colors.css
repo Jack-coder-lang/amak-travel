@@ -1,0 +1,73 @@
+/* Palette de couleurs du logo AMAK */
+
+:root {
+  /* Couleurs principales du logo */
+  --color-primary: #f8ea23;      /* Ripe Lemon - Jaune vif */
+  --color-secondary: #dcb941;    /* Anzac - Jaune doré */
+  --color-dark-blue: #313881;    /* Minsk - Bleu marine */
+  --color-red: #d93d40;          /* Valencia - Rouge */
+  --color-green: #2d9255;        /* Sea Green - Vert */
+  --color-cyan: #64bcc5;         /* Fountain Blue - Cyan */
+  --color-purple: #4b597f;       /* Blue Bayoux - Violet bleu */
+  --color-blue: #4ba6d9;         /* Shakespeare - Bleu clair */
+  --color-gold: #dcb941;         /* Anzac - Or */
+
+  /* Gradients basés sur les couleurs du logo */
+  --gradient-primary: linear-gradient(135deg, #f8ea23 0%, #dcb941 100%);
+  --gradient-blue: linear-gradient(135deg, #4ba6d9 0%, #313881 100%);
+  --gradient-purple: linear-gradient(135deg, #4ba6d9 0%, #4b597f 100%);
+  --gradient-vibrant: linear-gradient(135deg, #64bcc5 0%, #4ba6d9 100%);
+  --gradient-green: linear-gradient(135deg, #2d9255 0%, #4ba6d9 100%);
+
+  /* Couleurs de fond */
+  --bg-light: #f5f7fa;
+  --bg-white: #ffffff;
+  --bg-dark: #f0f0f0;
+
+  /* Couleurs de texte */
+  --text-primary: #313881;
+  --text-secondary: #666666;
+  --text-light: #999999;
+  --text-white: #ffffff;
+
+  /* États */
+  --success-bg: #e8f5e9;
+  --success-color: #2d9255;
+  --error-bg: #ffebee;
+  --error-color: #d93d40;
+  --warning-bg: #fffbea;
+  --warning-color: #dcb941;
+  --info-bg: #e8f7fb;
+  --info-color: #64bcc5;
+
+  /* Boutons et Actions */
+  --btn-primary-bg: #f8ea23;
+  --btn-primary-color: #313881;
+  --btn-primary-hover: #dcb941;
+  --btn-secondary-bg: #4ba6d9;
+  --btn-secondary-color: #ffffff;
+  --btn-secondary-hover: #64bcc5;
+
+  /* Ombres */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+  --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+  /* Bordures - PAS DE BORDURES ARRONDIES */
+  --border-color: #e0e0e0;
+  --border-radius: 0;
+
+  /* Espacements */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.4s ease;
+}

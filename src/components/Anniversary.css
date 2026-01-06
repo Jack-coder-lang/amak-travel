@@ -1,0 +1,540 @@
+/* Section Anniversaire 25 ans - Page d'accueil */
+.anniversary-home-section {
+  background: linear-gradient(135deg, #f8ea23 0%, #dcb941 50%, #f8ea23 100%);
+  background-size: 200% 200%;
+  padding: 80px 20px;
+  position: relative;
+  overflow: hidden;
+  animation: gradientShift 8s ease infinite;
+  margin-bottom: 0;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.anniversary-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Badge animé */
+.anniversary-badge-home {
+  position: absolute;
+  top: -20px;
+  right: 40px;
+  background: white;
+  border-radius: 50%;
+  width: 140px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+  border: 5px solid #313881;
+  animation: rotateAndPulse 4s ease-in-out infinite;
+  z-index: 10;
+}
+
+@keyframes rotateAndPulse {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  25% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+  50% {
+    transform: scale(1.15) rotate(5deg);
+  }
+  75% {
+    transform: scale(1.1) rotate(-5deg);
+  }
+}
+
+.anniversary-number-home {
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: #313881;
+  line-height: 1;
+  letter-spacing: -3px;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+.anniversary-text-home {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #313881;
+  letter-spacing: 4px;
+  margin-top: 0.25rem;
+}
+
+.anniversary-sparkle {
+  position: absolute;
+  font-size: 1.5rem;
+  animation: sparkleRotate 3s linear infinite;
+}
+
+@keyframes sparkleRotate {
+  0% {
+    transform: rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: rotate(180deg) scale(1.3);
+    opacity: 0.7;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Contenu principal */
+.anniversary-content-home {
+  text-align: center;
+  position: relative;
+  animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anniversary-title {
+  font-size: 3.5rem;
+  color: #313881;
+  margin: 0 0 1.5rem 0;
+  font-weight: 900;
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.title-line {
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  animation: slideInLeft 1s ease-out 0.3s both;
+}
+
+.title-highlight {
+  display: block;
+  background: linear-gradient(90deg, #313881, #64bcc5, #313881);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite, slideInRight 1s ease-out 0.5s both;
+  text-shadow: 0 0 30px rgba(100, 188, 197, 0.5);
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: 200% center;
+  }
+}
+
+.anniversary-subtitle-home {
+  font-size: 1.4rem;
+  color: #313881;
+  margin: 0 auto 3rem auto;
+  max-width: 700px;
+  font-weight: 600;
+  opacity: 0.95;
+  line-height: 1.6;
+  animation: fadeIn 1s ease-out 0.7s both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Statistiques avec cartes */
+.anniversary-stats-home {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin: 3rem 0;
+  animation: fadeIn 1s ease-out 1s both;
+  width: 100%;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2rem 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 3px solid transparent;
+  animation: popIn 0.6s ease-out both;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.stat-card:nth-child(1) { animation-delay: 1.2s; }
+.stat-card:nth-child(2) { animation-delay: 1.4s; }
+.stat-card:nth-child(3) { animation-delay: 1.6s; }
+.stat-card:nth-child(4) { animation-delay: 1.8s; }
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5) translateY(30px);
+  }
+  60% {
+    transform: scale(1.1) translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.stat-card:hover {
+  transform: translateY(-15px) scale(1.05);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+  border-color: #64bcc5;
+}
+
+.stat-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.stat-number-home {
+  font-size: 2.8rem;
+  font-weight: 900;
+  color: #313881;
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.stat-label-home {
+  font-size: 0.95rem;
+  color: #313881;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+/* Section CTA */
+.anniversary-cta {
+  margin-top: 3rem;
+  animation: fadeIn 1s ease-out 2s both;
+}
+
+.anniversary-message-home {
+  font-size: 1.2rem;
+  color: #313881;
+  margin-bottom: 2rem;
+  padding: 1.5rem 2rem;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 15px;
+  border-left: 5px solid #313881;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  line-height: 1.6;
+}
+
+.anniversary-message-home strong {
+  color: #d93d40;
+  font-weight: 800;
+}
+
+.anniversary-buttons {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-anniversary-primary,
+.btn-anniversary-secondary {
+  padding: 1.2rem 3rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-anniversary-primary {
+  background: linear-gradient(135deg, #313881 0%, #4b597f 100%);
+  color: #f8ea23;
+  border: 3px solid #313881;
+  box-shadow: 0 10px 30px rgba(49, 56, 129, 0.4);
+}
+
+.btn-anniversary-primary::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(248, 234, 35, 0.3);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.btn-anniversary-primary:hover::before {
+  width: 400px;
+  height: 400px;
+}
+
+.btn-anniversary-primary:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 50px rgba(49, 56, 129, 0.6);
+}
+
+.btn-anniversary-secondary {
+  background: white;
+  color: #313881;
+  border: 3px solid #313881;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.btn-anniversary-secondary:hover {
+  background: #313881;
+  color: white;
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 15px 50px rgba(49, 56, 129, 0.5);
+}
+
+/* Confettis animés */
+.confetti-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #313881;
+  opacity: 0.7;
+  animation: confettiFall 4s ease-in-out infinite;
+}
+
+.confetti:nth-child(1) { left: 10%; animation-delay: 0s; background: #313881; }
+.confetti:nth-child(2) { left: 20%; animation-delay: 0.5s; background: #64bcc5; }
+.confetti:nth-child(3) { left: 30%; animation-delay: 1s; background: #d93d40; }
+.confetti:nth-child(4) { left: 40%; animation-delay: 1.5s; background: #2d9255; }
+.confetti:nth-child(5) { left: 50%; animation-delay: 2s; background: #dcb941; }
+.confetti:nth-child(6) { left: 60%; animation-delay: 0.3s; background: #4ba6d9; }
+.confetti:nth-child(7) { left: 70%; animation-delay: 0.8s; background: #313881; }
+.confetti:nth-child(8) { left: 80%; animation-delay: 1.3s; background: #64bcc5; }
+.confetti:nth-child(9) { left: 90%; animation-delay: 1.8s; background: #d93d40; }
+.confetti:nth-child(10) { left: 95%; animation-delay: 2.3s; background: #2d9255; }
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-100%) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .anniversary-home-section {
+    padding: 60px 15px;
+  }
+
+  .anniversary-stats-home {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .anniversary-badge-home {
+    width: 110px;
+    height: 110px;
+    top: -20px;
+    right: 20px;
+  }
+
+  .anniversary-number-home {
+    font-size: 3rem;
+  }
+
+  .anniversary-title {
+    font-size: 2.5rem;
+  }
+
+  .stat-icon {
+    width: 50px;
+    height: 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .anniversary-home-section {
+    padding: 60px 15px 80px 15px;
+  }
+
+  .anniversary-container {
+    padding: 0 15px;
+  }
+
+  .anniversary-badge-home {
+    position: relative;
+    top: 0;
+    right: 0;
+    margin: 0 auto 2rem auto;
+    width: 100px;
+    height: 100px;
+  }
+
+  .anniversary-number-home {
+    font-size: 2.5rem;
+  }
+
+  .anniversary-title {
+    font-size: 2rem;
+  }
+
+  .anniversary-subtitle-home {
+    font-size: 1.1rem;
+  }
+
+  .anniversary-stats-home {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .stat-card {
+    padding: 1.5rem 1rem;
+  }
+
+  .stat-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .stat-number-home {
+    font-size: 2.2rem;
+  }
+
+  .anniversary-buttons {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .btn-anniversary-primary,
+  .btn-anniversary-secondary {
+    width: 100%;
+    padding: 1rem 2rem;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .anniversary-home-section {
+    padding: 50px 10px;
+  }
+
+  .anniversary-container {
+    padding: 0 10px;
+  }
+
+  .anniversary-title {
+    font-size: 1.5rem;
+  }
+
+  .anniversary-subtitle-home {
+    font-size: 1rem;
+  }
+
+  .anniversary-stats-home {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .stat-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .stat-number-home {
+    font-size: 2rem;
+  }
+
+  .stat-label-home {
+    font-size: 0.85rem;
+  }
+
+  .anniversary-message-home {
+    font-size: 1rem;
+    padding: 1rem 1.5rem;
+  }
+}

@@ -1,0 +1,587 @@
+.hero {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.hero-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  transform: scale(1.1);
+}
+
+.hero-slide.active {
+  opacity: 1;
+  animation: zoomOut 5s ease-out forwards;
+}
+
+@keyframes zoomOut {
+  from {
+    transform: scale(1.1);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+}
+
+/* Motifs africains décoratifs */
+.hero-overlay::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(248, 234, 35, 0.03) 35px, rgba(248, 234, 35, 0.03) 70px),
+    repeating-linear-gradient(-45deg, transparent, transparent 35px, rgba(217, 61, 64, 0.03) 35px, rgba(217, 61, 64, 0.03) 70px);
+  pointer-events: none;
+}
+
+/* Bordure décorative africaine en haut */
+.hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg,
+    #d93d40 0%,
+    #f8ea23 25%,
+    #2d9255 50%,
+    #313881 75%,
+    #d93d40 100%);
+  background-size: 200% 100%;
+  animation: borderSlide 10s linear infinite;
+  z-index: 10;
+}
+
+@keyframes borderSlide {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 200% 0%;
+  }
+}
+
+/* Éléments géométriques africains */
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(to top,
+    rgba(49, 56, 129, 0.8) 0%,
+    transparent 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 2rem;
+  padding-top: 80px;
+  color: white;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Badge Spécialiste Afrique */
+.hero-badge {
+  background: linear-gradient(135deg, rgba(248, 234, 35, 0.95) 0%, rgba(220, 185, 65, 0.95) 100%);
+  color: #313881;
+  padding: 0.9rem 2.5rem;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  font-size: 0.95rem;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 10px 30px rgba(248, 234, 35, 0.5);
+  border: 3px solid rgba(255, 255, 255, 0.9);
+  animation: badgePulse 3s ease-in-out infinite;
+  backdrop-filter: blur(10px);
+}
+
+.badge-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  animation: rotate360 20s linear infinite;
+}
+
+.badge-text {
+  font-size: 0.85rem;
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 25px rgba(248, 234, 35, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 12px 35px rgba(248, 234, 35, 0.6);
+  }
+}
+
+@keyframes rotate360 {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Motifs africains décoratifs */
+.african-patterns {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.pattern-left,
+.pattern-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.pattern-left {
+  left: 5%;
+  animation: floatLeft 8s ease-in-out infinite;
+}
+
+.pattern-right {
+  right: 5%;
+  animation: floatRight 8s ease-in-out infinite;
+}
+
+@keyframes floatLeft {
+  0%, 100% {
+    transform: translateY(-50%) translateX(0);
+  }
+  50% {
+    transform: translateY(-50%) translateX(-20px);
+  }
+}
+
+@keyframes floatRight {
+  0%, 100% {
+    transform: translateY(-50%) translateX(0);
+  }
+  50% {
+    transform: translateY(-50%) translateX(20px);
+  }
+}
+
+/* Formes géométriques africaines */
+.tribal-circle {
+  width: 80px;
+  height: 80px;
+  border: 4px solid rgba(248, 234, 35, 0.6);
+  border-radius: 50%;
+  position: relative;
+  animation: spin 10s linear infinite;
+}
+
+.tribal-circle::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(217, 61, 64, 0.6);
+  border-radius: 50%;
+}
+
+.tribal-triangle {
+  width: 0;
+  height: 0;
+  border-left: 40px solid transparent;
+  border-right: 40px solid transparent;
+  border-bottom: 70px solid rgba(45, 146, 85, 0.5);
+  margin-top: 30px;
+  animation: trianglePulse 4s ease-in-out infinite;
+}
+
+.tribal-diamond {
+  width: 60px;
+  height: 60px;
+  background: linear-gradient(135deg, rgba(248, 234, 35, 0.4), rgba(100, 188, 197, 0.4));
+  transform: rotate(45deg);
+  border: 3px solid rgba(255, 255, 255, 0.6);
+  animation: diamondRotate 6s ease-in-out infinite;
+}
+
+.tribal-wave {
+  width: 100px;
+  height: 30px;
+  margin-top: 40px;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(217, 61, 64, 0.5) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(248, 234, 35, 0.5) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(45, 146, 85, 0.5) 0%, transparent 50%);
+  animation: wavePulse 3s ease-in-out infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes trianglePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+@keyframes diamondRotate {
+  0%, 100% {
+    transform: rotate(45deg) scale(1);
+  }
+  50% {
+    transform: rotate(225deg) scale(1.15);
+  }
+}
+
+@keyframes wavePulse {
+  0%, 100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.3);
+  }
+}
+
+.hero-title {
+  font-size: 4.5rem;
+  font-weight: 800;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  line-height: 1.2;
+  text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.7),
+               0 0 40px rgba(248, 234, 35, 0.4);
+  animation: fadeInUp 1s ease-out;
+  position: relative;
+}
+
+/* Accent africain sous le titre */
+.hero-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 4px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    #f8ea23 20%,
+    #d93d40 50%,
+    #2d9255 80%,
+    transparent 100%);
+  box-shadow: 0 0 10px rgba(248, 234, 35, 0.5);
+}
+
+.hero-subtitle {
+  font-size: 1.6rem;
+  font-weight: 300;
+  margin-bottom: 3.5rem;
+  max-width: 800px;
+  line-height: 1.6;
+  text-shadow: 2px 2px 12px rgba(0, 0, 0, 0.7);
+  animation: fadeInUp 1s ease-out 0.3s backwards;
+  padding: 0 1rem;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 2rem;
+  animation: fadeInUp 1s ease-out 0.6s backwards;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn-hero {
+  padding: 1.2rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #f8ea23 0%, #dcb941 100%);
+  background-size: 200% 200%;
+  color: #313881;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 5px 20px rgba(248, 234, 35, 0.3);
+}
+
+.btn-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.6s;
+}
+
+.btn-hero:hover::before {
+  left: 100%;
+}
+
+.btn-hero:hover {
+  background-position: 100% 100%;
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 10px 40px rgba(248, 234, 35, 0.5);
+}
+
+.btn-hero-outline {
+  padding: 1.2rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-hero-outline:hover {
+  background: #f8ea23;
+  color: #313881;
+  transform: translateX(10px);
+}
+
+.hero-indicators {
+  position: absolute;
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  background: rgba(255, 255, 255, 0.5);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.indicator.active {
+  width: 40px;
+  background: white;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  left: 40px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  animation: bounce 2s infinite;
+}
+
+.mouse {
+  width: 25px;
+  height: 40px;
+  border: 2px solid white;
+  position: relative;
+}
+
+.wheel {
+  width: 4px;
+  height: 10px;
+  background: white;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: scroll 1.5s infinite;
+}
+
+@keyframes scroll {
+  0%, 100% {
+    top: 8px;
+    opacity: 1;
+  }
+  50% {
+    top: 20px;
+    opacity: 0;
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 2.5rem;
+    padding-bottom: 20px;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .hero-cta {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .btn-hero,
+  .btn-hero-outline {
+    width: 100%;
+    padding: 1rem 2rem;
+  }
+
+  /* Badge responsive */
+  .hero-badge {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .badge-icon {
+    font-size: 1.2rem;
+  }
+
+  .badge-text {
+    font-size: 0.7rem;
+  }
+
+  /* Masquer les motifs africains sur mobile pour plus de clarté */
+  .african-patterns {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Réduire la taille des motifs sur tablette */
+  .tribal-circle {
+    width: 60px;
+    height: 60px;
+  }
+
+  .tribal-circle::before {
+    width: 30px;
+    height: 30px;
+  }
+
+  .tribal-triangle {
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 50px solid rgba(45, 146, 85, 0.5);
+  }
+
+  .tribal-diamond {
+    width: 45px;
+    height: 45px;
+  }
+
+  .tribal-wave {
+    width: 80px;
+    height: 25px;
+  }
+
+  .pattern-left {
+    left: 2%;
+  }
+
+  .pattern-right {
+    right: 2%;
+  }
+}
